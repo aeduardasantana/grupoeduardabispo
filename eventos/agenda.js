@@ -511,16 +511,15 @@ function card(item){
  const head=el("div","ev-date"), time=el("time","");
  time.dateTime=new Date(item.when).toISOString().slice(0,10);
  time.append(el("span","ev-day",String(item.day).padStart(2,"0")),el("div","ev-month",monthName(item.when)+" / "+item.year));
- const pill=el("span","ev-pill",item.state==="past"?"Data encerrada":item.state==="future"?"Inscrições em breve":"Consultar acesso");
+ const pill=el("span","ev-pill",item.state==="past"?"Data encerrada":item.state==="future"?"Inscrições em breve":"Período de inscrições");
  head.append(time,pill);
  article.append(head,el("h3","",item.name),el("p","ev-topic",item.topic),el("p","ev-meta",item.axis));
  if(item.description)article.append(el("p","ev-description",item.description));
- article.append(el("p","ev-meta","Informações complementares destinadas aos convidados."));
  if(item.sessions.length)article.append(el("p","ev-meta","Horário previsto: "+item.sessions[0][0].split("–")[0]+"–"+item.sessions.at(-1)[0].split("–")[1]+" (Brasília)"));
- const details=el("details","");details.append(el("summary","","Programação prevista"));
+ const details=el("details","");details.append(el("summary","","Acesse para ver mais detalhes"),el("p","ev-meta","Programação prevista"));
  if(item.sessions.length){const list=el("ol","ev-schedule");for(const [time,title,desc] of item.sessions){const li=el("li","ev-session");const content=el("div","ev-session-content");content.append(el("strong","",title));if(desc)content.append(el("span","",desc));li.append(el("span","ev-session-time",time),content);list.append(li);}details.append(list,el("p","ev-meta","Programação preliminar, sujeita a alterações."));}else details.append(el("p","ev-meta","Programação a definir."));
  article.append(details);
- const btn=el("button","ev-button",item.state==="past"?"Inscrições encerradas":item.state==="future"?"Consultar inscrições":"Consultar inscrição");
+ const btn=el("button","ev-button",item.state==="past"?"Inscrições encerradas":"Realizar inscrição");
  btn.type="button";btn.disabled=item.state==="past";
  const panel=el("div","ev-panel");panel.hidden=true;panel.id="ev-access-"+item.id;
  btn.setAttribute("aria-controls",panel.id);btn.setAttribute("aria-expanded","false");
@@ -530,18 +529,18 @@ function card(item){
   const form=el("form","");form.autocomplete="off";
   const label=el("label","","E-mail corporativo");label.htmlFor="ev-email-"+item.id;
   const input=el("input","");input.id=label.htmlFor;input.type="email";input.required=true;input.autocomplete="off";input.spellcheck=false;input.placeholder="nome@empresa.com.br";
-  const submit=el("button","ev-button","Consultar disponibilidade");submit.type="submit";
+  const submit=el("button","ev-button","Continuar");submit.type="submit";
   const feedback=el("p","ev-feedback");feedback.hidden=true;feedback.setAttribute("role","status");feedback.setAttribute("aria-live","polite");
   form.addEventListener("submit",e=>{
    e.preventDefault();
    if(status(item.when,civil())!=="window"){render();return;}
    if(!input.checkValidity()){input.reportValidity();return;}
    input.value="";
-   feedback.textContent="Inscrição indisponível. A participação nesta edição é mediante convite; não há inscrição pública disponível.";
+   feedback.textContent="Não há autorização de inscrição associada ao e-mail informado. A participação nesta edição é exclusiva para convidados.";
    feedback.hidden=false;
   });
   input.addEventListener("input",()=>{feedback.hidden=true;});
-  form.append(el("p","","Informe seu e-mail corporativo para consultar as condições de acesso."),label,input,el("p","ev-meta","O e-mail não será enviado nem armazenado."),submit,feedback);
+  form.append(el("p","","Informe seu e-mail corporativo para iniciar a inscrição."),label,input,el("p","ev-meta","O e-mail não será enviado nem armazenado."),submit,feedback);
   panel.append(form);
  }
  btn.addEventListener("click",()=>{
