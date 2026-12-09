@@ -5,7 +5,7 @@ const MATRIX=[
   [
     "GF01",
     1,
-    20,
+    23,
     "GEB Global Forum",
     "O mundo em 2027",
     "Economia, sociedade e tecnologia",
@@ -15,7 +15,7 @@ const MATRIX=[
   [
     "TK02",
     2,
-    20,
+    18,
     "GEB Talks",
     "A sociedade da informação",
     "Conhecimento e cidadania",
@@ -25,7 +25,7 @@ const MATRIX=[
   [
     "IM03",
     3,
-    20,
+    18,
     "GEB Impact",
     "Mulheres e desenvolvimento socioeconômico",
     "Responsabilidade social",
@@ -35,7 +35,7 @@ const MATRIX=[
   [
     "RT04",
     4,
-    20,
+    15,
     "GEB Roundtable",
     "Inteligência artificial e sociedade",
     "Tecnologia e trabalho",
@@ -55,7 +55,7 @@ const MATRIX=[
   [
     "FT06",
     6,
-    20,
+    19,
     "GEB Future",
     "Como viveremos em 2035?",
     "Inovação e cenários",
@@ -65,7 +65,7 @@ const MATRIX=[
   [
     "GF07",
     7,
-    20,
+    17,
     "GEB Global Forum",
     "Educação, economia e desenvolvimento",
     "Desenvolvimento global",
@@ -75,7 +75,7 @@ const MATRIX=[
   [
     "RT08",
     8,
-    20,
+    19,
     "GEB Roundtable",
     "O futuro das cidades",
     "Urbanismo e sociedade",
@@ -85,7 +85,7 @@ const MATRIX=[
   [
     "IM09",
     9,
-    20,
+    16,
     "GEB Impact",
     "Acessibilidade e participação social",
     "Cidadania e inclusão",
@@ -95,7 +95,7 @@ const MATRIX=[
   [
     "TK10",
     10,
-    20,
+    21,
     "GEB Talks",
     "O conhecimento como patrimônio da humanidade",
     "Conhecimento e cultura",
@@ -115,7 +115,7 @@ const MATRIX=[
   [
     "GF12",
     12,
-    10,
+    11,
     "GEB Global Forum",
     "Retrospectiva e perspectivas para 2028",
     "Economia e sociedade",
@@ -163,22 +163,22 @@ const PROGRAMS={
     "Uma reflexão sobre a circulação de informações, o pensamento crítico e a participação na sociedade do conhecimento.",
     [
       [
-        "14:00–14:10",
+        "19:00–19:10",
         "Abertura",
         "Contextualização do tema"
       ],
       [
-        "14:10–14:45",
+        "19:10–19:45",
         "Palestra",
         "Informação, conhecimento e tomada de decisão"
       ],
       [
-        "14:45–15:10",
+        "19:45–20:10",
         "Análise temática",
         "Desinformação, acesso e cidadania"
       ],
       [
-        "15:10–15:30",
+        "20:10–20:30",
         "Síntese",
         "Perspectivas e encerramento"
       ]
@@ -188,27 +188,27 @@ const PROGRAMS={
     "Desenvolvimento econômico e social sob a perspectiva da autonomia, do trabalho e da igualdade de oportunidades.",
     [
       [
-        "09:00–09:15",
+        "19:00–19:15",
         "Abertura",
         "Contextualização socioeconômica"
       ],
       [
-        "09:15–10:00",
+        "19:15–20:00",
         "Painel",
         "Participação das mulheres na economia e no trabalho"
       ],
       [
-        "10:00–10:15",
+        "20:00–20:15",
         "Intervalo",
         ""
       ],
       [
-        "10:15–11:00",
+        "20:15–21:00",
         "Análise de iniciativas",
         "Educação, autonomia e oportunidades"
       ],
       [
-        "11:00–11:30",
+        "21:00–21:30",
         "Síntese",
         "Desafios e perspectivas"
       ]
@@ -218,22 +218,22 @@ const PROGRAMS={
     "Diferentes perspectivas sobre a inteligência artificial, seus impactos sociais e os desafios de sua adoção responsável.",
     [
       [
-        "14:00–14:10",
+        "19:00–19:10",
         "Abertura",
         "Apresentação do problema central"
       ],
       [
-        "14:10–14:40",
+        "19:10–19:40",
         "Mesa temática",
         "IA, produtividade e transformação profissional"
       ],
       [
-        "14:40–15:10",
+        "19:40–20:10",
         "Mesa temática",
         "Ética, acesso e governança"
       ],
       [
-        "15:10–15:30",
+        "20:10–20:30",
         "Conclusões",
         "Questões para reflexão"
       ]
@@ -243,22 +243,22 @@ const PROGRAMS={
     "Mudanças na organização do trabalho e nas competências demandadas por uma economia em transformação.",
     [
       [
-        "14:00–14:10",
+        "19:00–19:10",
         "Abertura",
         "Contexto e tendências"
       ],
       [
-        "14:10–14:45",
+        "19:10–19:45",
         "Palestra",
         "Novas formas de organização do trabalho"
       ],
       [
-        "14:45–15:10",
+        "19:45–20:10",
         "Análise temática",
         "Competências, aprendizagem e adaptação"
       ],
       [
-        "15:10–15:30",
+        "20:10–20:30",
         "Síntese",
         "Desafios para pessoas e organizações"
       ]
@@ -333,22 +333,22 @@ const PROGRAMS={
     "Reflexão sobre os desafios urbanos e as relações entre mobilidade, inclusão, tecnologia e qualidade de vida.",
     [
       [
-        "14:00–14:10",
+        "19:00–19:10",
         "Abertura",
         "Desafios das cidades contemporâneas"
       ],
       [
-        "14:10–14:40",
+        "19:10–19:40",
         "Mesa temática",
         "Mobilidade, infraestrutura e sustentabilidade"
       ],
       [
-        "14:40–15:10",
+        "19:40–20:10",
         "Mesa temática",
         "Acessibilidade, serviços e tecnologia urbana"
       ],
       [
-        "15:10–15:30",
+        "20:10–20:30",
         "Conclusões",
         "Questões para acompanhamento"
       ]
@@ -358,27 +358,27 @@ const PROGRAMS={
     "A acessibilidade como condição para o acesso a serviços, à informação e à participação na sociedade.",
     [
       [
-        "09:00–09:15",
+        "19:00–19:15",
         "Abertura",
         "Direitos e participação"
       ],
       [
-        "09:15–10:00",
+        "19:15–20:00",
         "Painel",
         "Barreiras comunicacionais e digitais"
       ],
       [
-        "10:00–10:15",
+        "20:00–20:15",
         "Intervalo",
         ""
       ],
       [
-        "10:15–11:00",
+        "20:15–21:00",
         "Análise de iniciativas",
         "Acessibilidade em educação e trabalho"
       ],
       [
-        "11:00–11:30",
+        "21:00–21:30",
         "Síntese",
         "Perspectivas de inclusão"
       ]
@@ -388,22 +388,22 @@ const PROGRAMS={
     "O papel da educação, da cultura e da preservação da memória na circulação do conhecimento.",
     [
       [
-        "14:00–14:10",
+        "19:00–19:10",
         "Abertura",
         "Contextualização"
       ],
       [
-        "14:10–14:45",
+        "19:10–19:45",
         "Palestra",
         "Conhecimento, cultura e desenvolvimento"
       ],
       [
-        "14:45–15:10",
+        "19:45–20:10",
         "Análise temática",
         "Acesso, memória e transmissão de saberes"
       ],
       [
-        "15:10–15:30",
+        "20:10–20:30",
         "Síntese",
         "Encerramento"
       ]
@@ -475,6 +475,7 @@ const PROGRAMS={
     ]
   ]
 };
+const RECURRENCE={"GF01":[4,6],"TK02":[3,4],"IM03":[3,4],"RT04":[3,4],"TK05":[3,4],"FT06":[3,6],"GF07":[3,6],"RT08":[3,4],"IM09":[3,4],"TK10":[3,4],"FT11":[3,6],"GF12":[2,6]};
 const START_YEAR=2027;
 const fmt=new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"});
 function civil(now=new Date()){
@@ -482,6 +483,7 @@ function civil(now=new Date()){
  return Date.UTC(+p.year,+p.month-1,+p.day);
 }
 function date(year,month,day){return Date.UTC(year,month-1,day);}
+function eventDate(row,year){const [n,w]=RECURRENCE[row[0]];const first=new Date(Date.UTC(year,row[1]-1,1)).getUTCDay();return date(year,row[1],1+(w-first+7)%7+7*(n-1));}
 function yearOf(day){return new Date(day).getUTCFullYear();}
 function opening(day){
  const d=new Date(day), target=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()-6,1));
@@ -491,16 +493,16 @@ function opening(day){
 function status(day,today){return day<today?"past":today<opening(day)?"future":"window";}
 function edition(row,year,today){
  const [id,month,day,name,topic,axis,venue,program]=row;
- const when=date(year,month,day);
- return {id:id+"-"+year,year,month,day,name,topic:year===START_YEAR?topic:"Tema a definir",axis,venue,program,description:year===START_YEAR?PROGRAMS[id]?.[0]:"",sessions:year===START_YEAR?PROGRAMS[id]?.[1]||[]:[],when,opens:opening(when),state:status(when,today)};
+ const when=eventDate(row,year);
+ return {id:id+"-"+year,year,month,day:new Date(when).getUTCDate(),name,topic:year===START_YEAR?topic:"Tema a definir",axis,venue,program,description:year===START_YEAR?PROGRAMS[id]?.[0]:"",sessions:year===START_YEAR?PROGRAMS[id]?.[1]||[]:[],when,opens:opening(when),state:status(when,today)};
 }
 function calendar(today){
  const year=Math.max(START_YEAR,yearOf(today));
  const current=MATRIX.map(r=>edition(r,year,today)).sort((a,b)=>a.when-b.when);
- const next=MATRIX.filter(r=>date(year,r[1],r[2])<today).map(r=>edition(r,year+1,today)).sort((a,b)=>a.when-b.when);
+ const next=MATRIX.filter(r=>eventDate(r,year)<today).map(r=>edition(r,year+1,today)).sort((a,b)=>a.when-b.when);
  return {year,current,next};
 }
-const api={civil,date,opening,status,calendar,MATRIX,PROGRAMS};
+const api={civil,date,opening,status,calendar,MATRIX,PROGRAMS,RECURRENCE};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;
 if(typeof document==="undefined")return;
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
