@@ -14,3 +14,5 @@ Publicar instalacao consentida do Google Analytics — 07/11/2026.
 2026-11-19 — Reimplantar GEB Valoriza com correção das quebras de linha no convite compartilhável.
 
 2026-12-09 — Publicar /eventos/ (agenda de simulações editoriais internas). Calendário anual recorrente, janela de seis meses, acesso demonstrativo sem coleta de dados e identificação explícita de simulação.
+
+2026-12-09 — Revisar linguagem pública e acesso restrito da agenda digital de eventos internos.
