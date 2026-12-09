@@ -9,6 +9,7 @@ const LOGO="/assets/geb-institucional-logo.svg";
     if(path.startsWith("/o-geb")||path.startsWith("/esg"))return "o-geb";
     if(["/areas","/empresarial","/educacao","/saude","/inclusao","/tecnologia"].some(p=>path.startsWith(p)))return "areas";
     if(path.startsWith("/parceiros"))return "parceiros";
+    if(path.startsWith("/eventos"))return "eventos";
     if(path.startsWith("/carreiras"))return "carreiras";
     if(path.startsWith("/contato"))return "contato";
     return "";
@@ -20,6 +21,7 @@ const LOGO="/assets/geb-institucional-logo.svg";
     '<a class="brand" href="/" aria-label="GEB, página inicial"><img src="'+LOGO+'" alt="GEB | Grupo Eduarda Bispo"></a>',
     '<nav class="desktop-nav" aria-label="Navegação principal">',
     '<a href="/o-geb/"'+active("o-geb","/o-geb/")+'>O GEB</a>',
+    '<a href="/eventos/"'+active("eventos","/eventos/")+'>Eventos internos</a>',
     '<a href="/areas/"'+active("areas","/areas/")+'>Áreas de atuação</a>',
     '<a href="/parceiros/"'+active("parceiros","/parceiros/")+'>Parcerias e Expansão</a>',
     '<div class="nav-dropdown" data-careers-dropdown>',
@@ -46,6 +48,7 @@ const LOGO="/assets/geb-institucional-logo.svg";
   mobile.hidden=true;
   mobile.innerHTML=[
     '<a href="/o-geb/"'+active("o-geb","/o-geb/")+'>O GEB</a>',
+    '<a href="/eventos/"'+active("eventos","/eventos/")+'>Eventos internos</a>',
     '<a href="/areas/"'+active("areas","/areas/")+'>Áreas de atuação</a>',
     '<a href="/parceiros/"'+active("parceiros","/parceiros/")+'>Parcerias e Expansão</a>',
     '<a href="/carreiras/"'+active("carreiras","/carreiras/")+'>Trabalhe conosco</a>',
@@ -154,6 +157,7 @@ document.querySelectorAll("[data-year]").forEach(el=>el.textContent=new Date().g
           <strong>Institucional</strong>
           <a href="/o-geb/">O GEB</a>
           <a href="/esg/">ESG</a>
+          <a href="/eventos/">Eventos internos</a>
           <a href="/areas/">Áreas de atuação</a>
           <a href="/parceiros/">Parcerias e Expansão</a>
           <a href="/carreiras/">Trabalhe conosco</a>
