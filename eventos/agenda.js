@@ -542,7 +542,7 @@ function card(item){
    feedback.hidden=false;
   });
   input.addEventListener("input",()=>{feedback.hidden=true;});
-  form.append(el("p","","Informe seu e-mail corporativo para iniciar a inscrição."),label,input,el("p","ev-meta","O e-mail não será enviado nem armazenado."),submit,feedback);
+  form.append(el("p","","Informe seu e-mail corporativo para iniciar a inscrição."),label,input,el("p","ev-meta","E-mail utilizado exclusivamente nesta etapa de acesso."),submit,feedback);
   panel.append(form);
  }
  btn.addEventListener("click",()=>{

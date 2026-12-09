@@ -28,3 +28,5 @@ Publicar instalacao consentida do Google Analytics — 07/11/2026.
 2026-12-09 — Ajustar rótulos de inscrição e detalhes; condição de acesso informada na etapa de e-mail, sem transmissão nem armazenamento de dados.
 
 2026-12-09 — Publicar calendário revisado: encontros noturnos às quintas-feiras e fóruns/future aos sábados; recorrência anual por dia da semana e ordem no mês. Dossiês e programação no Drive conferidos.
+
+2026-12-09 — Atualizar abertura visual da Home e Eventos com enquadramentos distintos do acervo GEB, acrescentar chamada editorial na Home e refinar texto de finalidade do e-mail. Preservar programação, acesso e recorrência.

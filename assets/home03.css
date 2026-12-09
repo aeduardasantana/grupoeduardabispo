@@ -131,3 +131,10 @@
   .geb-home3-button,.geb-home3-area,.geb-home3-inline-link{transition:none!important}
   .geb-home3-button:hover,.geb-home3-area:hover{transform:none}
 }
+
+/* Agenda institucional, sem alterar o catálogo existente. */
+.geb-home3-events{padding-block:clamp(48px,6vw,85px);background:#f8f6f0;border-block:1px solid var(--line)}
+.geb-home3-events__grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(30px,5vw,76px);align-items:end}
+.geb-home3-events h2{font-size:clamp(30px,3.5vw,50px);letter-spacing:-.047em;line-height:1.1;margin:16px 0 0;max-width:640px}
+.geb-home3-events__grid>div:last-child p{max-width:490px;margin:0;color:#5b5750;line-height:1.7;font-size:16px}
+@media(max-width:860px){.geb-home3-events__grid{grid-template-columns:1fr;gap:22px}}

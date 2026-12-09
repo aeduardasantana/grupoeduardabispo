@@ -1,0 +1,15 @@
+/* Imagens conceituais selecionadas do acervo visual GEB. Dois enquadramentos distintos do original. */
+.geb-editorial-visual{margin:0;min-width:0;max-width:100%;background:transparent}
+.geb-editorial-visual__frame{position:relative;width:100%;aspect-ratio:553/459;overflow:hidden;background:#28342e;isolation:isolate;border:1px solid rgba(159,141,105,.38);box-shadow:0 20px 55px rgba(19,27,23,.14)}
+.geb-editorial-visual__frame img{position:absolute;display:block;max-width:none!important;max-height:none!important;width:202.8933%!important;height:305.4466%!important;left:-102.17%;object-fit:fill;pointer-events:none}
+.geb-editorial-visual--home img{top:-.8715%}
+.geb-editorial-visual--eventos img{top:-204.5752%}
+.geb-editorial-visual figcaption{text-align:right;margin:8px 0 0;color:#6a665d;font-size:11px;letter-spacing:.025em}
+.ev-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);align-items:center;gap:clamp(28px,5vw,70px)}
+.ev-hero-copy{min-width:0}.ev-hero .geb-editorial-visual figcaption{color:#d4d9d5}.ev-hero .geb-editorial-visual__frame{box-shadow:0 16px 45px rgba(0,0,0,.18)}
+.ev-hero-link{display:inline-flex;gap:24px;align-items:center;margin-top:22px;padding:11px 0;border-bottom:1px solid #d6c099;text-decoration:none;font-size:14px;font-weight:700;color:#fff}.ev-hero-link:hover{color:#e1cda5}.ev-hero-link:focus-visible{outline:3px solid #d6c099;outline-offset:4px}
+.ev-page .ev-card{border-top:3px solid #b99b65;box-shadow:0 8px 24px rgba(24,43,54,.045)}.ev-page .ev-card.past{border-top-color:#ced3d4;box-shadow:none}
+.ev-page .ev-topic{color:#354d59}.ev-page .ev-card.past .ev-topic{color:inherit}
+.ev-page .ev-panel{background:#f7f6f2;border-color:#ded8ce}.ev-page .ev-feedback{border-left-color:#a98b54}.ev-page .ev-card summary{color:#284451}
+@media(max-width:860px){.ev-hero-grid{grid-template-columns:1fr;gap:26px}.ev-hero .geb-editorial-visual__frame{max-height:unset}.geb-editorial-visual__frame{box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.geb-editorial-visual *{transition:none}}
