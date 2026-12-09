@@ -18,3 +18,5 @@ Publicar instalacao consentida do Google Analytics — 07/11/2026.
 2026-12-09 — Revisar linguagem pública e acesso restrito da agenda digital de eventos internos.
 
 2026-12-09 — Refinar copy da agenda: foco em conhecimento, programação prevista e acesso restrito; remover menções operacionais e cenografia dos cards.
+
+2026-12-09 — Restaurar campo de e-mail corporativo para consulta de elegibilidade interna, sem transmissão ou retenção de dados; explicitar formato online e ambientes virtuais por evento.
