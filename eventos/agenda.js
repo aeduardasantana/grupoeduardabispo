@@ -515,7 +515,7 @@ function card(item){
  head.append(time,pill);
  article.append(head,el("h3","",item.name),el("p","ev-topic",item.topic),el("p","ev-meta",item.axis));
  if(item.description)article.append(el("p","ev-description",item.description));
- article.append(el("p","ev-meta","Local e modalidade a confirmar"));
+ article.append(el("p","ev-meta","Informações complementares destinadas aos convidados."));
  if(item.sessions.length)article.append(el("p","ev-meta","Horário previsto: "+item.sessions[0][0].split("–")[0]+"–"+item.sessions.at(-1)[0].split("–")[1]+" (Brasília)"));
  const details=el("details","");details.append(el("summary","","Programação prevista"));
  if(item.sessions.length){const list=el("ol","ev-schedule");for(const [time,title,desc] of item.sessions){const li=el("li","ev-session");const content=el("div","ev-session-content");content.append(el("strong","",title));if(desc)content.append(el("span","",desc));li.append(el("span","ev-session-time",time),content);list.append(li);}details.append(list,el("p","ev-meta","Programação preliminar, sujeita a alterações."));}else details.append(el("p","ev-meta","Programação a definir."));
