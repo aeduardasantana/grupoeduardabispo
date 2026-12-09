@@ -24,3 +24,5 @@ Publicar instalacao consentida do Google Analytics — 07/11/2026.
 2026-12-09 — Agenda de eventos: 58 sessões previstas, horários de Brasília, modalidade e local a confirmar, navegação Eventos e consulta de acesso por e-mail sem retenção.
 
 2026-12-09 — Ajuste de copy permanente nos cards de eventos, preservando programação e consulta de acesso.
+
+2026-12-09 — Ajustar rótulos de inscrição e detalhes; condição de acesso informada na etapa de e-mail, sem transmissão nem armazenamento de dados.
