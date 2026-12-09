@@ -1,5 +1,4 @@
-/* GEB — agenda interna simulada. Matriz editorial espelhada da planilha privada.
-   Datas civis America/Sao_Paulo. Sem inscrição, transmissão ou consulta de e-mail real. */
+/* GEB — agenda institucional de eventos digitais internos. Fuso: America/Sao_Paulo. */
 (function(root){
 "use strict";
 const MATRIX=[
@@ -41,7 +40,7 @@ const MATRIX=[
     "Inteligência artificial e sociedade",
     "Tecnologia e trabalho",
     "Sala de conferências",
-    "Introdução; perspectivas simuladas; síntese"
+    "Introdução; diferentes perspectivas; síntese"
   ],
   [
     "TK05",
@@ -160,41 +159,26 @@ function card(item){
  const head=el("div","ev-date"), time=el("time","");
  time.dateTime=new Date(item.when).toISOString().slice(0,10);
  time.append(el("span","ev-day",String(item.day).padStart(2,"0")),el("div","ev-month",monthName(item.when)+" / "+item.year));
- const pill=el("span","ev-pill",item.state==="past"?"Data encerrada":item.state==="future"?"Período ainda não iniciado":"Janela de acesso simulado");
+ const pill=el("span","ev-pill",item.state==="past"?"Data encerrada":item.state==="future"?"Período ainda não iniciado":"Acesso interno");
  head.append(time,pill);
- article.append(head,el("h3","",item.name),el("p","ev-topic",item.topic),el("p","ev-meta",item.axis+" · Cenário: "+item.venue+" · Virtual"));
- const details=el("details","");details.append(el("summary","","Programação prevista"),el("p","",item.program+"."),el("p","ev-meta","Apresentação prevista: Vinicius Moreira (personagem virtual). Programação sujeita à produção editorial."));
+ article.append(head,el("h3","",item.name),el("p","ev-topic",item.topic),el("p","ev-meta",item.axis+" · Ambiente digital: "+item.venue+" · Virtual"));
+ const details=el("details","");details.append(el("summary","","Programação prevista"),el("p","",item.program+"."),el("p","ev-meta","Apresentação prevista: Vinicius Moreira, apresentador virtual do GEB."));
  article.append(details);
- const btn=el("button","ev-button",item.state==="past"?"Período encerrado":item.state==="future"?"Consultar período":"Simular inscrição");
+ const btn=el("button","ev-button",item.state==="past"?"Período encerrado":item.state==="future"?"Consultar período":"Consultar acesso");
  btn.type="button";btn.disabled=item.state==="past";
  const panel=el("div","ev-panel");panel.hidden=true;panel.id="ev-access-"+item.id;
  btn.setAttribute("aria-controls",panel.id);btn.setAttribute("aria-expanded","false");
  if(item.state==="future"){
-  panel.append(el("p","","O período de inscrição simulada ainda não começou."),el("p","ev-meta","Início previsto: "+fullDate(item.opens)+". Não haverá inscrição pública real."));
+  panel.append(el("p","","O período de acesso interno ainda não começou."),el("p","ev-meta","Início previsto: "+fullDate(item.opens)+". Participação exclusiva da equipe interna."));
  }else if(item.state==="window"){
-  const form=el("form","");form.autocomplete="off";
-  const intro=el("p","","Demonstração de verificação de acesso interno. Utilize apenas o endereço fictício sugerido; não insira seu e-mail real.");
-  const label=el("label","","E-mail corporativo de demonstração");label.htmlFor="ev-email-"+item.id;
-  const input=el("input","");input.id=label.htmlFor;input.type="email";input.required=true;input.autocomplete="off";input.spellcheck=false;input.value="convidado@example.invalid";input.pattern="[^@\\s]+@example\\.invalid";
-  const submit=el("button","ev-button","Verificar acesso simulado");submit.type="submit";
-  const feedback=el("p","ev-feedback");feedback.hidden=true;feedback.setAttribute("role","status");feedback.setAttribute("aria-live","polite");
-  input.addEventListener("input",()=>{feedback.hidden=true;});
-  form.addEventListener("submit",e=>{
-   e.preventDefault();
-   if(status(item.when,civil())!=="window"){render();return;}
-   if(!/^[^@\s]+@example\.invalid$/i.test(input.value.trim()))return;
-   input.value="convidado@example.invalid";
-   feedback.textContent="O e-mail não foi identificado na lista de convidados. Resultado demonstrativo: nenhuma lista real foi consultada e nenhum dado foi enviado.";
-   feedback.hidden=false;
-  });
-  form.append(intro,label,input,submit,feedback);panel.append(form);
+  panel.append(el("p","","Participação restrita à equipe de agentes virtuais do GEB."),el("p","ev-meta","Este evento não disponibiliza inscrições externas."));
  }
  btn.addEventListener("click",()=>{
   if(status(item.when,civil())!==item.state){render();return;}
   panel.hidden=!panel.hidden;btn.setAttribute("aria-expanded",String(!panel.hidden));
   if(!panel.hidden)panel.querySelector("input")?.focus();
  });
- if(item.state==="future")article.append(el("p","ev-meta","Abertura da janela simulada: "+fullDate(item.opens)));
+ if(item.state==="future")article.append(el("p","ev-meta","Abertura do período de acesso: "+fullDate(item.opens)));
  article.append(btn,panel);return article;
 }
 let lastDay;
