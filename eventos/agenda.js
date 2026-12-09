@@ -60,7 +60,7 @@ const MATRIX=[
     "Como viveremos em 2035?",
     "Inovação e cenários",
     "Centro de inovação",
-    "Cenários; demonstração conceitual; síntese"
+    "Cenários; análise de tendências; síntese"
   ],
   [
     "GF07",
@@ -161,17 +161,17 @@ function card(item){
  time.append(el("span","ev-day",String(item.day).padStart(2,"0")),el("div","ev-month",monthName(item.when)+" / "+item.year));
  const pill=el("span","ev-pill",item.state==="past"?"Data encerrada":item.state==="future"?"Período ainda não iniciado":"Acesso interno");
  head.append(time,pill);
- article.append(head,el("h3","",item.name),el("p","ev-topic",item.topic),el("p","ev-meta",item.axis+" · Ambiente digital: "+item.venue+" · Virtual"));
- const details=el("details","");details.append(el("summary","","Programação prevista"),el("p","",item.program+"."),el("p","ev-meta","Apresentação prevista: Vinicius Moreira, apresentador virtual do GEB."));
+ article.append(head,el("h3","",item.name),el("p","ev-topic",item.topic),el("p","ev-meta",item.axis+" · Formato digital"));
+ const details=el("details","");details.append(el("summary","","Programação prevista"),el("p","",item.program+"."));
  article.append(details);
  const btn=el("button","ev-button",item.state==="past"?"Período encerrado":item.state==="future"?"Consultar período":"Consultar acesso");
  btn.type="button";btn.disabled=item.state==="past";
  const panel=el("div","ev-panel");panel.hidden=true;panel.id="ev-access-"+item.id;
  btn.setAttribute("aria-controls",panel.id);btn.setAttribute("aria-expanded","false");
  if(item.state==="future"){
-  panel.append(el("p","","O período de acesso interno ainda não começou."),el("p","ev-meta","Início previsto: "+fullDate(item.opens)+". Participação exclusiva da equipe interna."));
+  panel.append(el("p","","O período de acesso interno ainda não começou."),el("p","ev-meta","Início previsto: "+fullDate(item.opens)+". Participação restrita."));
  }else if(item.state==="window"){
-  panel.append(el("p","","Participação restrita à equipe de agentes virtuais do GEB."),el("p","ev-meta","Este evento não disponibiliza inscrições externas."));
+  panel.append(el("p","","Programação de caráter interno."),el("p","ev-meta","Não há inscrições externas para esta edição."));
  }
  btn.addEventListener("click",()=>{
   if(status(item.when,civil())!==item.state){render();return;}
