@@ -159,26 +159,42 @@ function card(item){
  const head=el("div","ev-date"), time=el("time","");
  time.dateTime=new Date(item.when).toISOString().slice(0,10);
  time.append(el("span","ev-day",String(item.day).padStart(2,"0")),el("div","ev-month",monthName(item.when)+" / "+item.year));
- const pill=el("span","ev-pill",item.state==="past"?"Data encerrada":item.state==="future"?"Período ainda não iniciado":"Acesso interno");
+ const pill=el("span","ev-pill",item.state==="past"?"Data encerrada":item.state==="future"?"Inscrições internas em breve":"Inscrição interna");
  head.append(time,pill);
- article.append(head,el("h3","",item.name),el("p","ev-topic",item.topic),el("p","ev-meta",item.axis+" · Formato digital"));
+ article.append(head,el("h3","",item.name),el("p","ev-topic",item.topic),el("p","ev-meta",item.axis+" · 100% online"));
+ article.append(el("p","ev-meta","Ambiente virtual: "+item.venue));
  const details=el("details","");details.append(el("summary","","Programação prevista"),el("p","",item.program+"."));
  article.append(details);
- const btn=el("button","ev-button",item.state==="past"?"Período encerrado":item.state==="future"?"Consultar período":"Consultar acesso");
+ const btn=el("button","ev-button",item.state==="past"?"Inscrições encerradas":item.state==="future"?"Consultar inscrições":"Inscrição interna");
  btn.type="button";btn.disabled=item.state==="past";
  const panel=el("div","ev-panel");panel.hidden=true;panel.id="ev-access-"+item.id;
  btn.setAttribute("aria-controls",panel.id);btn.setAttribute("aria-expanded","false");
  if(item.state==="future"){
-  panel.append(el("p","","O período de acesso interno ainda não começou."),el("p","ev-meta","Início previsto: "+fullDate(item.opens)+". Participação restrita."));
+  panel.append(el("p","","O período de inscrições internas ainda não começou."),el("p","ev-meta","Início previsto: "+fullDate(item.opens)+". Participação restrita."));
  }else if(item.state==="window"){
-  panel.append(el("p","","Programação de caráter interno."),el("p","ev-meta","Não há inscrições externas para esta edição."));
+  const form=el("form","");form.autocomplete="off";
+  const label=el("label","","E-mail corporativo");label.htmlFor="ev-email-"+item.id;
+  const input=el("input","");input.id=label.htmlFor;input.type="email";input.required=true;input.autocomplete="off";input.spellcheck=false;input.placeholder="nome@empresa.com.br";
+  const submit=el("button","ev-button","Verificar elegibilidade");submit.type="submit";
+  const feedback=el("p","ev-feedback");feedback.hidden=true;feedback.setAttribute("role","status");feedback.setAttribute("aria-live","polite");
+  form.addEventListener("submit",e=>{
+   e.preventDefault();
+   if(status(item.when,civil())!=="window"){render();return;}
+   if(!input.checkValidity()){input.reportValidity();return;}
+   input.value="";
+   feedback.textContent="Este e-mail não está habilitado para inscrição. A participação é restrita à programação interna do GEB; não há inscrições externas disponíveis.";
+   feedback.hidden=false;
+  });
+  input.addEventListener("input",()=>{feedback.hidden=true;});
+  form.append(el("p","","Informe seu e-mail corporativo para consultar as condições de acesso."),label,input,el("p","ev-meta","Consulta local, sem envio ou armazenamento do e-mail. Não há inscrições externas."),submit,feedback);
+  panel.append(form);
  }
  btn.addEventListener("click",()=>{
   if(status(item.when,civil())!==item.state){render();return;}
   panel.hidden=!panel.hidden;btn.setAttribute("aria-expanded",String(!panel.hidden));
   if(!panel.hidden)panel.querySelector("input")?.focus();
  });
- if(item.state==="future")article.append(el("p","ev-meta","Abertura do período de acesso: "+fullDate(item.opens)));
+ if(item.state==="future")article.append(el("p","ev-meta","Abertura das inscrições internas: "+fullDate(item.opens)));
  article.append(btn,panel);return article;
 }
 let lastDay;
