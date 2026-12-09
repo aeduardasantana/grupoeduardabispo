@@ -16,3 +16,5 @@ Publicar instalacao consentida do Google Analytics — 07/11/2026.
 2026-12-09 — Publicar /eventos/ (agenda de simulações editoriais internas). Calendário anual recorrente, janela de seis meses, acesso demonstrativo sem coleta de dados e identificação explícita de simulação.
 
 2026-12-09 — Revisar linguagem pública e acesso restrito da agenda digital de eventos internos.
+
+2026-12-09 — Refinar copy da agenda: foco em conhecimento, programação prevista e acesso restrito; remover menções operacionais e cenografia dos cards.
