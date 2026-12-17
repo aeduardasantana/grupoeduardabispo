@@ -95,6 +95,51 @@ function sendPocMessage(conversationId, body, authorType) {
   return getPocState();
 }
 
+/**
+ * POC: iniciar contato com cliente fictício a partir de qualquer perfil.
+ * Uma conversa por par cliente/canal; se já existe, reutiliza histórico.
+ * Não envia Push e não cria contas de clientes reais.
+ */
+function startPocConversation(customerId, channelId, firstMessage) {
+  requireAdmin_();
+  const body = validateBody_(firstMessage);
+  const book = getBook_();
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  let conversationId;
+  let created = false;
+  try {
+    const customers = readObjects_(book, 'customers');
+    const customer = customers.find(c => c.id === String(customerId));
+    if (!customer || customer.fictitious !== 'SIM') {
+      throw new Error('Destinatário não autorizado: somente clientes fictícios da POC.');
+    }
+    const channels = readObjects_(book, 'channels');
+    const channel = channels.find(c => c.id === String(channelId));
+    if (!channel) throw new Error('Perfil remetente não encontrado.');
+    const existing = readObjects_(book, 'conversations').find(
+      c => c.customer_id === customer.id && c.channel_id === channel.id
+    );
+    if (existing) {
+      conversationId = existing.id;
+    } else {
+      conversationId = Utilities.getUuid();
+      book.getSheetByName('conversations').appendRow([
+        conversationId, customer.id, channel.id, new Date().toISOString()
+      ]);
+      created = true;
+    }
+    book.getSheetByName('messages').appendRow([
+      Utilities.getUuid(), conversationId, 'operadora', channel.alias,
+      body, new Date().toISOString(), ''
+    ]);
+    SpreadsheetApp.flush();
+  } finally {
+    lock.releaseLock();
+  }
+  return {conversationId, created, state: getPocState()};
+}
+
 function schedulePocMessage(conversationId, body, whenIso) {
   requireAdmin_();
   const c = getConversation_(conversationId);
