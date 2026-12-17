@@ -96,6 +96,32 @@ function sendPocMessage(conversationId, body, authorType) {
 }
 
 /**
+ * Cria um contato exclusivamente fictício para o laboratório privado.
+ * O ID é estável e a ficha será o ponto de entrada para múltiplos canais.
+ * Não inserir pessoas, telefones nem informações clínicas reais.
+ */
+function addPocContact(displayName) {
+  requireAdmin_();
+  const typed = String(displayName || '').trim().replace(/\s+/g, ' ');
+  if (!typed || typed.length > 60 || /[@\r\n]/.test(typed) || /\d{6,}/.test(typed)) {
+    throw new Error('Use apenas um nome de exemplo fictício, com até 60 caracteres, sem contato real.');
+  }
+  const safeName = 'Teste — ' + typed.replace(/\(FICTÍCIO\)/gi, '').trim() + ' (FICTÍCIO)';
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  let customerId;
+  try {
+    const book = getBook_();
+    customerId = Utilities.getUuid();
+    book.getSheetByName('customers').appendRow([customerId, safeName, 'SIM']);
+    SpreadsheetApp.flush();
+  } finally {
+    lock.releaseLock();
+  }
+  return {customerId, state:getPocState()};
+}
+
+/**
  * POC: iniciar contato com cliente fictício a partir de qualquer perfil.
  * Uma conversa por par cliente/canal; se já existe, reutiliza histórico.
  * Não envia Push e não cria contas de clientes reais.
