@@ -24,6 +24,26 @@
     .panel {background:#fff;border:1px solid #e1d9ce;border-radius:12px;min-height:290px;overflow:hidden}
     .panel h2 {font-size:15px; margin:0;padding:16px;border-bottom:1px solid #eee3d8}
     .dialoglist {max-height:65vh;overflow:auto}
+    .mode-tabs {display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:9px 12px;border-bottom:1px solid #eee}
+    .mode-tabs button {font-size:12px;padding:9px 7px}
+    .mode-tabs button.active {background:#20252B;color:white;border-color:#20252B}
+    .contacts-tools {display:grid;gap:9px;padding:11px 12px;border-bottom:1px solid #eee}
+    .contacts-tools label {font-size:12px;font-weight:600}
+    .contacts-tools input {padding:8px;font-size:13px}
+    .contacts-tools button {font-size:12px;padding:8px}
+    .contact-line {display:block;width:100%;border:0;border-bottom:1px solid #eee;border-radius:0;text-align:left;padding:14px;background:white}
+    .contact-line.active {border-left:4px solid #C89739;padding-left:10px;background:#fcf4e7}
+    .contact-line strong {display:block;font-size:13px}
+    .contact-line small {display:block;color:#736e65;font-size:11px;margin-top:4px}
+    .contact-card {padding:18px}
+    .contact-card h2 {font-size:20px;margin:0 0 8px;border:0;padding:0}
+    .contact-card p {font-size:12px;color:#666;line-height:1.5}
+    .contact-card .card-head {display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;border-bottom:1px solid #eee;padding-bottom:15px;margin-bottom:12px}
+    .channel-route {display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #e5dbcf;padding:13px;margin:10px 0;border-radius:9px}
+    .channel-route b {display:block;font-size:14px}
+    .channel-route small {font-size:12px;color:#696258;display:block;margin-top:5px}
+    .channel-route button {white-space:nowrap;font-size:12px}
+    #contactCard[hidden],#chatWorkspace[hidden],#contactsTools[hidden],#returnContact[hidden]{display:none!important}
     .new-chat-action {padding:10px 12px;border-bottom:1px solid #eee3d8}
     .new-chat-action button {width:100%}
     .chat-actions {display:flex;gap:7px;align-items:center;flex-wrap:wrap}
@@ -71,14 +91,25 @@
     <div class="notice"><b>Ambiente fictício.</b> Não usar dados reais de clientes ou pacientes. Esta interface simula os dois lados da conversa com a mesma conta administradora; autenticação pública e notificações Push ainda não foram implementadas.</div>
     <div class="layout">
       <section class="panel">
-        <h2>Conversas por canal</h2>
+        <h2 id="sidebarTitle">Conversas por canal</h2>
+        <div class="mode-tabs" role="group" aria-label="Tipo de navegação"><button id="conversationTab" type="button" aria-pressed="true">Conversas</button><button id="contactsTab" type="button" aria-pressed="false">Contatos</button></div>
+        <div id="contactsTools" class="contacts-tools" hidden>
+          <label for="contactSearch">Buscar contato</label><input id="contactSearch" type="search" placeholder="Nome do contato fictício">
+          <label for="newContactName">Adicionar contato de teste</label><div class="row"><input id="newContactName" placeholder="Ex.: Pessoa Exemplo"><button type="button" id="addContact">Adicionar</button></div>
+        </div>
         <div class="new-chat-action"><button type="button" class="primary" id="newConversation">+ Nova conversa</button></div>
         <div id="dialogs" class="dialoglist">Carregando...</div>
       </section>
       <section class="panel">
+        <div id="contactCard" class="contact-card" hidden>
+          <div class="card-head"><div><h2 id="contactTitle">Ficha do contato</h2><p id="contactSubtitle">Um cadastro, vários históricos independentes.</p></div><button type="button" id="contactStart" class="primary">Nova mensagem</button></div>
+          <p>Selecione o canal para visualizar exclusivamente o histórico daquela conversa. Os conteúdos não são reunidos em um histórico único.</p>
+          <div id="contactChannels"></div>
+        </div>
+        <div id="chatWorkspace">
         <div class="chat-header">
           <div><b id="selectedTitle">Selecione uma conversa</b><small id="selectedSubtitle">Histórico privado por cliente + canal</small></div>
-          <div class="chat-actions"><button type="button" id="switchProfile" title="Iniciar mensagem para este cliente a partir de outro perfil GEB">Outro perfil</button><button disabled title="Integração Meet ainda não implementada">▣ Vídeo (pendente)</button></div>
+          <div class="chat-actions"><button type="button" id="returnContact" hidden>← Ficha do contato</button><button type="button" id="switchProfile" title="Iniciar mensagem para este cliente a partir de outro perfil GEB">Outro perfil</button><button disabled title="Integração Meet ainda não implementada">▣ Vídeo (pendente)</button></div>
         </div>
         <div class="messages" id="messages"><p>Carregando...</p></div>
         <div class="compose">
@@ -90,6 +121,7 @@
             </select>
             <button class="primary" id="send">Enviar agora</button>
           </div>
+        </div>
         </div>
       </section>
       <section class="panel right">
@@ -123,6 +155,7 @@
 (function(){
   'use strict';
   let state = null, selected = null, loading = false;
+  let sidebarMode = 'conversations', currentContactId = null, contactScreen = false;
   const $ = id => document.getElementById(id);
   const fmt = iso => {try{return new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'}).format(new Date(iso));}catch(e){return String(iso||'');}};
   function tell(message){$('status').textContent = message;}
@@ -144,7 +177,7 @@
   function textNode(tag,text,cls){
     const el=document.createElement(tag);el.textContent=text;if(cls)el.className=cls;return el;
   }
-  function openNewChat(forSameCustomer) {
+  function openNewChat(forSameCustomer, overrides) {
     if(!state)return tell('Dados ainda não carregados.');
     const customerSelect=$('newChatCustomer'),channelSelect=$('newChatChannel');
     customerSelect.replaceChildren();
@@ -163,21 +196,86 @@
       const other=state.channels.find(c=>c.id!==active.channel_id);
       if(other)channelSelect.value=other.id;
     }
+    if(overrides?.customerId)customerSelect.value=overrides.customerId;
+    if(overrides?.channelId)channelSelect.value=overrides.channelId;
     $('newChatMessage').value='';
     $('newChatDialog').showModal();
     $('newChatMessage').focus();
   }
+  function openContact(customerId) {
+    currentContactId=customerId;
+    sidebarMode='contacts';
+    contactScreen=true;
+    render();
+  }
+  function openContactChannel(customerId,channelId) {
+    const existing=state.conversations.find(c=>c.customer_id===customerId && c.channel_id===channelId);
+    if(existing) {
+      selected=existing.id;
+      currentContactId=customerId;
+      contactScreen=false;
+      render();
+    } else {
+      openNewChat(false,{customerId,channelId});
+    }
+  }
+  function renderContactCard() {
+    const customer=state.customers.find(c=>c.id===currentContactId);
+    $('contactTitle').textContent=customer?.name||'Contato não localizado';
+    $('contactSubtitle').textContent='Agenda de contatos · '+state.conversations.filter(c=>c.customer_id===currentContactId).length+' canais com histórico';
+    const container=$('contactChannels');container.replaceChildren();
+    if(!customer)return;
+    state.channels.forEach(channel=>{
+      const conv=state.conversations.find(c=>c.customer_id===customer.id&&c.channel_id===channel.id);
+      const msgs=conv?state.messages.filter(m=>m.conversation_id===conv.id):[];
+      const last=msgs.length?msgs[msgs.length-1]:null;
+      const row=document.createElement('div');row.className='channel-route';
+      const summary=document.createElement('div');
+      summary.append(textNode('b',channel.name));
+      const label=conv?(msgs.length+' mensagens · '+(last?'última em '+fmt(last.created_at):'sem mensagens')):'Sem histórico neste canal';
+      summary.append(textNode('small',label));
+      if(channel.id==='eduarda')summary.append(textNode('small','Canal pessoal: conteúdo restrito ao atendimento autorizado.'));
+      const btn=textNode('button',conv?'Abrir histórico':'Iniciar conversa');
+      btn.onclick=()=>openContactChannel(customer.id,channel.id);
+      row.append(summary,btn);
+      container.append(row);
+    });
+  }
   function render(){
     if(!state)return;
+    const inContacts=sidebarMode==='contacts';
+    $('sidebarTitle').textContent=inContacts?'Agenda de contatos':'Conversas por canal';
+    $('contactsTools').hidden=!inContacts;
+    $('conversationTab').classList.toggle('active',!inContacts);
+    $('contactsTab').classList.toggle('active',inContacts);
+    $('conversationTab').setAttribute('aria-pressed',String(!inContacts));
+    $('contactsTab').setAttribute('aria-pressed',String(inContacts));
     const dialogs=$('dialogs');dialogs.replaceChildren();
-    state.conversations.forEach(c=>{
-      const info=labelFor(c);
-      const btn=textNode('button','', 'dialog'+(selected===c.id?' active':''));
-      btn.append(textNode('b',info.client));
-      btn.append(textNode('span',info.channel));
-      btn.onclick=()=>{selected=c.id;render();};
-      dialogs.append(btn);
-    });
+    if(inContacts){
+      const query=$('contactSearch').value.trim().toLocaleLowerCase('pt-BR');
+      state.customers.filter(c=>c.name.toLocaleLowerCase('pt-BR').includes(query)).forEach(c=>{
+        const btn=textNode('button','', 'contact-line'+(currentContactId===c.id?' active':''));
+        btn.append(textNode('strong',c.name));
+        const count=state.conversations.filter(x=>x.customer_id===c.id).length;
+        btn.append(textNode('small',count+' canais com conversa'));
+        btn.onclick=()=>openContact(c.id);
+        dialogs.append(btn);
+      });
+      if(!dialogs.children.length)dialogs.append(textNode('p','Nenhum contato encontrado.'));
+    } else {
+      state.conversations.forEach(c=>{
+        const info=labelFor(c);
+        const btn=textNode('button','', 'dialog'+(selected===c.id?' active':''));
+        btn.append(textNode('b',info.client));
+        btn.append(textNode('span',info.channel));
+        btn.onclick=()=>{selected=c.id;currentContactId=c.customer_id;contactScreen=false;render();};
+        dialogs.append(btn);
+      });
+    }
+    $('contactCard').hidden=!contactScreen;
+    $('chatWorkspace').hidden=contactScreen;
+    if(contactScreen){renderContactCard();return;}
+    $('returnContact').hidden=!(inContacts && currentContactId);
     const conv=state.conversations.find(c=>c.id===selected);
     if(!conv){$('messages').replaceChildren();return;}
     const info=labelFor(conv);
@@ -208,7 +306,33 @@
       jobs.append(box);
     });
   }
-  $('newConversation').onclick=()=>openNewChat(false);
+  $('newConversation').onclick=()=>openNewChat(false,contactScreen&&currentContactId?{customerId:currentContactId}:undefined);
+  $('conversationTab').onclick=()=>{sidebarMode='conversations';contactScreen=false;render();};
+  $('contactsTab').onclick=()=>{
+    sidebarMode='contacts';
+    if(!currentContactId){
+      const conv=state?.conversations.find(c=>c.id===selected);
+      currentContactId=conv?.customer_id||state?.customers[0]?.id||null;
+    }
+    contactScreen=true;
+    render();
+  };
+  $('contactSearch').oninput=()=>{if(state)render();};
+  $('returnContact').onclick=()=>{contactScreen=true;sidebarMode='contacts';render();};
+  $('contactStart').onclick=()=>openNewChat(false,{customerId:currentContactId});
+  $('addContact').onclick=()=>{
+    const name=$('newContactName').value.trim();
+    if(!name)return tell('Escreva um nome inventado para testar a agenda.');
+    call('addPocContact',[name],result=>{
+      state=result.state;
+      currentContactId=result.customerId;
+      sidebarMode='contacts';
+      contactScreen=true;
+      $('newContactName').value='';
+      render();
+      tell('Contato fictício criado na agenda.');
+    });
+  };
   $('switchProfile').onclick=()=>openNewChat(true);
   $('newChatCancel').onclick=()=>$('newChatDialog').close();
   $('startNewConversation').onclick=()=>{
@@ -219,6 +343,8 @@
     call('startPocConversation',[customerId,channelId,body],result=>{
       selected=result.conversationId;
       state=result.state;
+      currentContactId=$('newChatCustomer').value;
+      contactScreen=false;
       $('newChatDialog').close();
       render();
       tell(result.created?'Conversa de teste criada no perfil escolhido.':'Histórico existente reutilizado e mensagem registrada.');
