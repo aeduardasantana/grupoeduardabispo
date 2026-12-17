@@ -24,6 +24,19 @@
     .panel {background:#fff;border:1px solid #e1d9ce;border-radius:12px;min-height:290px;overflow:hidden}
     .panel h2 {font-size:15px; margin:0;padding:16px;border-bottom:1px solid #eee3d8}
     .dialoglist {max-height:65vh;overflow:auto}
+    .new-chat-action {padding:10px 12px;border-bottom:1px solid #eee3d8}
+    .new-chat-action button {width:100%}
+    .chat-actions {display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+    .chat-actions button {font-size:12px}
+    #newChatDialog {border:1px solid #d5c5ad;border-radius:13px;padding:0;width:min(440px,calc(100vw - 28px));box-shadow:0 18px 60px #0002;color:#20252B;background:#fff}
+    #newChatDialog::backdrop {background:#14191c8a}
+    .new-chat-content {padding:22px;display:grid;gap:13px}
+    .new-chat-content h2 {font-size:19px;margin:0}
+    .new-chat-content label {font-size:13px;font-weight:700;display:block;margin-bottom:5px}
+    .new-chat-content p {font-size:12px;color:#625f59;line-height:1.5;margin:0}
+    .new-chat-content textarea {min-height:98px}
+    .modal-actions {display:flex;justify-content:flex-end;gap:8px}
+    .modal-actions button {flex:1}
     .dialog {width:100%;text-align:left;border:0;border-bottom:1px solid #eee;background:white;border-radius:0;padding:14px;display:block}
     .dialog.active {background:#fcf4e7;border-left:4px solid #C89739;padding-left:10px}
     .dialog b {display:block;font-size:13px}
@@ -59,12 +72,13 @@
     <div class="layout">
       <section class="panel">
         <h2>Conversas por canal</h2>
+        <div class="new-chat-action"><button type="button" class="primary" id="newConversation">+ Nova conversa</button></div>
         <div id="dialogs" class="dialoglist">Carregando...</div>
       </section>
       <section class="panel">
         <div class="chat-header">
           <div><b id="selectedTitle">Selecione uma conversa</b><small id="selectedSubtitle">Histórico privado por cliente + canal</small></div>
-          <button disabled title="Integração Meet ainda não implementada">▣ Vídeo (pendente)</button>
+          <div class="chat-actions"><button type="button" id="switchProfile" title="Iniciar mensagem para este cliente a partir de outro perfil GEB">Outro perfil</button><button disabled title="Integração Meet ainda não implementada">▣ Vídeo (pendente)</button></div>
         </div>
         <div class="messages" id="messages"><p>Carregando...</p></div>
         <div class="compose">
@@ -92,6 +106,17 @@
         </div>
       </section>
     </div>
+    <dialog id="newChatDialog" aria-labelledby="newChatTitle">
+      <div class="new-chat-content">
+        <h2 id="newChatTitle">Nova conversa</h2>
+        <p>Inicie uma conversa privada como um perfil do GEB. Se já existir um histórico entre o destinatário e esse perfil, ele será reaproveitado.</p>
+        <div><label for="newChatCustomer">Destinatário</label><select id="newChatCustomer"></select></div>
+        <div><label for="newChatChannel">Enviar como</label><select id="newChatChannel"></select></div>
+        <div><label for="newChatMessage">Primeira mensagem</label><textarea id="newChatMessage" maxlength="2000" placeholder="Escreva a mensagem inicial de teste"></textarea></div>
+        <p><b>Laboratório:</b> a mensagem será registrada na planilha. Não haverá aviso Push nem contato externo real.</p>
+        <div class="modal-actions"><button type="button" id="newChatCancel">Cancelar</button><button type="button" id="startNewConversation" class="primary">Iniciar conversa</button></div>
+      </div>
+    </dialog>
     <div id="status" role="status" aria-live="polite"></div>
   </main>
 <script>
@@ -118,6 +143,29 @@
   }
   function textNode(tag,text,cls){
     const el=document.createElement(tag);el.textContent=text;if(cls)el.className=cls;return el;
+  }
+  function openNewChat(forSameCustomer) {
+    if(!state)return tell('Dados ainda não carregados.');
+    const customerSelect=$('newChatCustomer'),channelSelect=$('newChatChannel');
+    customerSelect.replaceChildren();
+    channelSelect.replaceChildren();
+    state.customers.filter(c=>c.fictitious==='SIM').forEach(c=>{
+      const opt=document.createElement('option');
+      opt.value=c.id;opt.textContent=c.name;customerSelect.append(opt);
+    });
+    state.channels.forEach(c=>{
+      const opt=document.createElement('option');
+      opt.value=c.id;opt.textContent=c.name;channelSelect.append(opt);
+    });
+    const active=state.conversations.find(c=>c.id===selected);
+    if(forSameCustomer && active){
+      customerSelect.value=active.customer_id;
+      const other=state.channels.find(c=>c.id!==active.channel_id);
+      if(other)channelSelect.value=other.id;
+    }
+    $('newChatMessage').value='';
+    $('newChatDialog').showModal();
+    $('newChatMessage').focus();
   }
   function render(){
     if(!state)return;
@@ -160,6 +208,22 @@
       jobs.append(box);
     });
   }
+  $('newConversation').onclick=()=>openNewChat(false);
+  $('switchProfile').onclick=()=>openNewChat(true);
+  $('newChatCancel').onclick=()=>$('newChatDialog').close();
+  $('startNewConversation').onclick=()=>{
+    const customerId=$('newChatCustomer').value;
+    const channelId=$('newChatChannel').value;
+    const body=$('newChatMessage').value;
+    if(!customerId || !channelId || !body.trim())return tell('Selecione o cliente, o perfil e escreva uma mensagem.');
+    call('startPocConversation',[customerId,channelId,body],result=>{
+      selected=result.conversationId;
+      state=result.state;
+      $('newChatDialog').close();
+      render();
+      tell(result.created?'Conversa de teste criada no perfil escolhido.':'Histórico existente reutilizado e mensagem registrada.');
+    });
+  };
   $('send').onclick=()=>{
     const val=$('body').value;
     if(!selected||!val.trim())return tell('Selecione uma conversa e escreva a mensagem.');
